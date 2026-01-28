@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>汇率计算器 - DailyHeadline</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💱 汇率计算器</h1>
+      <p class="subtitle">实时汇率换算 · 波动趋势追踪</p>
+    </header>
+
+    <main>
+      <!-- 汇率转换区域 -->
+      <section class="converter-section">
+        <div class="converter-card">
+          <div class="input-group">
+            <label for="amount">金额</label>
+            <input type="number" id="amount" value="1000" min="0" step="0.01" placeholder="输入金额">
+          </div>
+
+          <div class="currency-row">
+            <div class="currency-select-group">
+              <label for="fromCurrency">从</label>
+              <select id="fromCurrency"></select>
+              <span class="currency-flag" id="fromFlag"></span>
+            </div>
+
+            <button class="swap-btn" id="swapBtn" title="交换货币">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 16l-4-4 4-4"/>
+                <path d="M17 8l4 4-4 4"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+              </svg>
+            </button>
+
+            <div class="currency-select-group">
+              <label for="toCurrency">到</label>
+              <select id="toCurrency"></select>
+              <span class="currency-flag" id="toFlag"></span>
+            </div>
+          </div>
+
+          <div class="result-area">
+            <div class="result-main">
+              <span id="resultAmount" class="result-number">--</span>
+              <span id="resultCurrency" class="result-currency-label"></span>
+            </div>
+            <div class="result-rate">
+              <span>1 <span id="rateFrom">USD</span> = <span id="rateValue">--</span> <span id="rateTo">CNY</span></span>
+            </div>
+            <div class="rate-change" id="rateChange">
+              <span class="change-indicator"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 汇率波动图表区域 -->
+      <section class="chart-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2>汇率波动趋势</h2>
+            <div class="period-tabs">
+              <button class="period-btn active" data-period="7">7天</button>
+              <button class="period-btn" data-period="30">30天</button>
+              <button class="period-btn" data-period="90">90天</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="rateChart"></canvas>
+          </div>
+          <div class="chart-stats">
+            <div class="stat-item">
+              <span class="stat-label">最高</span>
+              <span class="stat-value" id="statHigh">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">最低</span>
+              <span class="stat-value" id="statLow">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">平均</span>
+              <span class="stat-value" id="statAvg">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">波动幅度</span>
+              <span class="stat-value" id="statVolatility">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 多币种速览 -->
+      <section class="overview-section">
+        <div class="overview-card">
+          <h2>多币种速览</h2>
+          <p class="overview-subtitle">基于 <span id="baseCurrencyLabel">1 USD</span> 的实时汇率</p>
+          <div class="currency-grid" id="currencyGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>汇率数据仅供参考，实际交易以银行牌价为准</p>
+      <p>数据更新时间：<span id="updateTime">--</span></p>
+    </footer>
+  </div>
+
+  <script src="js/rates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

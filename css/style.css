@@ -1,0 +1,450 @@
+/* ===== 基础重置与变量 ===== */
+:root {
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg: #f0f4f8;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== 布局容器 ===== */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ===== 头部 ===== */
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+/* ===== 卡片通用样式 ===== */
+.converter-card,
+.chart-card,
+.overview-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* ===== 转换器区域 ===== */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#amount {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+#amount:focus {
+  border-color: var(--primary);
+}
+
+#amount::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* 货币选择行 */
+.currency-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.currency-select-group {
+  flex: 1;
+}
+
+.currency-select-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.currency-select-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.currency-select-group select:focus {
+  border-color: var(--primary);
+}
+
+/* 交换按钮 */
+.swap-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  margin-bottom: 1px;
+}
+
+.swap-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: rotate(180deg);
+}
+
+/* 结果区域 */
+.result-area {
+  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  text-align: center;
+}
+
+.result-main {
+  margin-bottom: 8px;
+}
+
+.result-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.result-currency-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-left: 8px;
+}
+
+.result-rate {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.rate-change {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rate-change.up {
+  color: var(--success);
+}
+
+.rate-change.down {
+  color: var(--danger);
+}
+
+.rate-change.neutral {
+  color: var(--text-muted);
+}
+
+/* ===== 图表区域 ===== */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chart-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.period-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.period-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.period-btn:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.period-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.chart-container {
+  position: relative;
+  height: 260px;
+  margin-bottom: 16px;
+}
+
+/* 图表统计 */
+.chart-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 10px 4px;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ===== 多币种速览 ===== */
+.overview-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.overview-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.currency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.currency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.currency-item:hover {
+  background: #eff6ff;
+}
+
+.currency-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.currency-item-flag {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.currency-item-code {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.currency-item-name {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.currency-item-right {
+  text-align: right;
+}
+
+.currency-item-rate {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.currency-item-change {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.currency-item-change.up {
+  color: var(--success);
+}
+
+.currency-item-change.down {
+  color: var(--danger);
+}
+
+/* ===== 页脚 ===== */
+footer {
+  text-align: center;
+  padding: 24px 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+footer p {
+  margin-bottom: 4px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .converter-card,
+  .chart-card,
+  .overview-card {
+    padding: 18px;
+  }
+
+  #amount {
+    font-size: 20px;
+  }
+
+  .result-number {
+    font-size: 26px;
+  }
+
+  .chart-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .currency-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .currency-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .swap-btn {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+
+  .swap-btn:hover {
+    transform: rotate(270deg);
+  }
+}
+
+/* ===== 加载动画 ===== */
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.loading {
+  animation: pulse 1.5s infinite;
+}
