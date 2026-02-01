@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德语语音翻译器 | German Speech Translator</title>
+    <link rel="stylesheet" href="css/translator.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🎤 德语语音翻译器</h1>
+            <p class="subtitle">German Speech Translator</p>
+        </header>
+
+        <!-- 语言选择 -->
+        <section class="language-section">
+            <div class="language-box source">
+                <label>源语言 Source</label>
+                <div class="language-display">
+                    <span class="flag">🇩🇪</span>
+                    <span class="lang-name">德语 German</span>
+                </div>
+            </div>
+
+            <button class="swap-btn" id="swapBtn" title="交换语言">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 16l-4-4m0 0l4-4m-4 4h18M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </button>
+
+            <div class="language-box target">
+                <label>目标语言 Target</label>
+                <select id="targetLang" class="lang-select">
+                    <option value="en" selected>🇬🇧 英语 English</option>
+                    <option value="zh">🇨🇳 中文 Chinese</option>
+                    <option value="fr">🇫🇷 法语 French</option>
+                    <option value="es">🇪🇸 西班牙语 Spanish</option>
+                    <option value="it">🇮🇹 意大利语 Italian</option>
+                    <option value="pt">🇵🇹 葡萄牙语 Portuguese</option>
+                    <option value="ru">🇷🇺 俄语 Russian</option>
+                    <option value="ja">🇯🇵 日语 Japanese</option>
+                    <option value="ko">🇰🇷 韩语 Korean</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 语音输入区域 -->
+        <section class="input-section">
+            <div class="input-header">
+                <h2>🎙️ 语音输入 Voice Input</h2>
+                <div class="status" id="status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">准备就绪</span>
+                </div>
+            </div>
+
+            <div class="mic-container">
+                <button class="mic-btn" id="micBtn">
+                    <svg class="mic-icon" width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                    <div class="pulse-ring"></div>
+                </button>
+                <p class="mic-hint">点击麦克风开始录音 / Click to start recording</p>
+            </div>
+
+            <!-- 原文显示 -->
+            <div class="text-box source-text">
+                <div class="text-box-header">
+                    <span>🇩🇪 德语原文 German Text</span>
+                    <button class="copy-btn" id="copySource" title="复制">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="text-content" id="sourceText">
+                    <span class="placeholder">等待语音输入...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 翻译结果区域 -->
+        <section class="output-section">
+            <div class="text-box target-text">
+                <div class="text-box-header">
+                    <span id="targetLangLabel">🇬🇧 英语翻译 English Translation</span>
+                    <div class="action-btns">
+                        <button class="speak-btn" id="speakBtn" title="朗读翻译">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                            </svg>
+                        </button>
+                        <button class="copy-btn" id="copyTarget" title="复制">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-content" id="targetText">
+                    <span class="placeholder">翻译结果将显示在这里...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 历史记录 -->
+        <section class="history-section">
+            <div class="history-header">
+                <h2>📋 翻译历史 History</h2>
+                <button class="clear-btn" id="clearHistory">清空 Clear</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-hint">暂无翻译记录</p>
+            </div>
+        </section>
+
+        <!-- 使用说明 -->
+        <section class="tips-section">
+            <h3>💡 使用提示 Tips</h3>
+            <ul>
+                <li>点击麦克风按钮开始录制德语语音</li>
+                <li>说完后再次点击或等待自动停止</li>
+                <li>系统会自动识别并翻译成目标语言</li>
+                <li>支持复制和朗读翻译结果</li>
+            </ul>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>Powered by Web Speech API | <a href="index.html">返回汇率计算器</a></p>
+        </footer>
+    </div>
+
+    <script src="js/translator.js"></script>
+</body>
+</html>
